@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030304">
+  <meta name="description" content="Abubakr Zohitovning dasturlash, texnologiya va o'yin yaratish bo'yicha o'rganish yo'li va loyihalari.">
+  <title>Abubakr Zohitov — Digital Worlds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="particlesWebGL" aria-hidden="true"></canvas>
+  <canvas id="particles" aria-hidden="true"></canvas>
+<div class="scanline" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Abubakr Zohitov — bosh sahifa">
+      <span class="brand-name">Abubakr Zohitov</span>
+      <span class="brand-caption">PROGRAMMING · AI · GAME DEVELOPMENT</span>
+    </a>
+    <button class="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Asosiy menyu">
+      <a href="#journey" data-i18n="navJourney">Yo'lim</a>
+      <a href="#projects" data-i18n="navProjects">Loyihalar</a>
+      <a href="#skills" data-i18n="navSkills">Ko'nikmalar</a>
+      <a href="#education" data-i18n="navEducation">Ta'lim</a>
+      <a href="#vision" data-i18n="navVision">Maqsadlar</a>
+      <button class="lang-switch" id="langSwitch" type="button" aria-label="Tilni almashtirish"><span class="lang-current">UZ</span><span class="lang-divider">/</span><span>EN</span></button>
+    </nav>
+  </header>
+
+  <nav class="universe-rail" aria-label="Portfolio chapters">
+    <span class="universe-rail-label">CHAPTERS</span>
+    <a href="#about" data-chapter="about" aria-label="About"><i>01</i><b></b></a>
+    <a href="#journey" data-chapter="journey" aria-label="Journey"><i>02</i><b></b></a>
+    <a href="#projects" data-chapter="projects" aria-label="Projects"><i>03</i><b></b></a>
+    <a href="#skills" data-chapter="skills" aria-label="Skills"><i>04</i><b></b></a>
+    <a href="#modules" data-chapter="modules" aria-label="Focus"><i>05</i><b></b></a>
+    <a href="#education" data-chapter="education" aria-label="Education"><i>06</i><b></b></a>
+    <a href="#roadmap" data-chapter="roadmap" aria-label="Process"><i>07</i><b></b></a>
+    <a href="#achievements" data-chapter="achievements" aria-label="Achievements"><i>08</i><b></b></a>
+    <a href="#vision" data-chapter="vision" aria-label="Vision"><i>09</i><b></b></a>
+  </nav>
+
+  <main id="home">
+    <section class="hero" data-scene="hero" aria-labelledby="heroTitle">
+      <div class="hero-cosmic-anchor" id="heroCosmicAnchor" aria-hidden="true"><span class="anchor-coordinate">BH / 01 · EVENT HORIZON</span></div>
+      <div class="hero-eyebrow">
+        <span class="hero-bracket">[</span>
+        <span data-i18n="role">O'QUVCHI · DASTURLASHGA QIZIQUVCHI · YARATUVCHI</span>
+        <span class="hero-bracket">]</span>
+        <span class="hero-version">PORTFOLIO / 2026</span>
+      </div>
+
+      <div class="hero-copy">
+        <canvas id="heroTypeParticles" aria-hidden="true"></canvas>
+        <h1 id="heroTitle" class="reveal" data-kinetic data-motion="assembly" data-split="chars" data-i18n="heroTitle">
+          <span class="hero-prelude">KOD / TASAVVUR / TAJRIBA</span>
+          <span class="hero-word hero-word-primary">RAQAMLI</span>
+          <span class="hero-word hero-word-serif">olamlar<span class="hero-period">.</span></span>
+          <span class="hero-word hero-word-meta">YARATAMAN <i>↗</i></span>
+        </h1>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-bottom-copy">
+          <p class="hero-description" data-i18n="heroDesc">Men Abubakrman. Dasturlash, sun'iy intellekt va o'yin yaratish yo'nalishlarini o'rganyapman. Har bir yangi bilimni amaliy loyiha orqali sinab ko'rishga harakat qilaman.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#projects"><span data-i18n="heroButton">LOYIHALARNI KO'RISH</span><b>↗</b></a>
+            <a class="btn-text" href="#about"><span data-i18n="heroMore">Mening yo'lim</span><b>↓</b></a>
+          </div>
+          <div class="hero-live-line"><span class="live-dot"></span><span>ONLINE</span><i>·</i><span>UZBEKISTAN</span><i>·</i><span id="localClock">--:--</span></div>
+        </div>
+
+        <div class="hero-stats" aria-label="Portfolio ko'rsatkichlari">
+          <div class="hero-stat"><strong>09</strong><span data-i18n="metricProjects">LOYIHA VA TAJRIBALAR</span></div>
+          <div class="hero-stat"><strong>03</strong><span data-i18n="metricFocus">ASOSIY YO'NALISH</span></div>
+          <div class="hero-stat"><strong>03</strong><span data-i18n="metricLanguages">SAYT TILLARI</span></div>
+          <div class="hero-stat"><strong>∞</strong><span data-i18n="metricLearning">DOIMIY O'RGANISH</span></div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue"><span data-i18n="scrollHint">PASTGA AYLANING</span><b>↓</b></div>
+      <span class="hero-edge-label">LEARNING / BUILDING / EVOLVING</span>
+    </section>
+
+    <div class="ticker"><div class="ticker-track"><span>HTML</span><i>✳</i><span>CSS</span><i>✳</i><span>JAVASCRIPT</span><i>✳</i><span>CREATIVE CODING</span><i>✳</i><span>GAME DEVELOPMENT</span><i>✳</i><span>AI EXPLORATION</span><i>✳</i><span>HTML</span><i>✳</i><span>CSS</span><i>✳</i><span>JAVASCRIPT</span><i>✳</i><span>CREATIVE CODING</span><i>✳</i><span>GAME DEVELOPMENT</span><i>✳</i><span>AI EXPLORATION</span><i>✳</i></div></div>
+
+    <section class="section wrap" id="about" data-scene="about">
+      <div class="section-top reveal"><span class="section-no">( 01 )</span><span class="section-label" data-i18n="aboutLabel">MEN HAQIMDA / QISQACHA</span><span class="section-rule"></span></div>
+      <div class="about-layout"><h2 class="section-title reveal" data-kinetic data-motion="depth" data-i18n="aboutTitle">Texnologiyani<br>shunchaki <em>ishlatmayman.</em><br>Uni yaratishni<br>o'rganyapman.</h2><div class="about-copy reveal"><p data-kinetic data-i18n="aboutText">Men uchun dasturlash — bu muammolarga ijodiy yechim topish va tasavvurdagi g'oyalarni ishlaydigan mahsulotga aylantirish. Hozir web dasturlash asoslarini mustahkamlab, interaktiv saytlar, foydali ilovalar va o'yinlar yaratish ustida ishlayapman.</p><div class="about-facts"><div><strong>01</strong><span data-i18n="factOne">Amaliy loyihalar orqali o'rganish</span></div><div><strong>02</strong><span data-i18n="factTwo">Xatolardan xulosa chiqarish</span></div><div><strong>03</strong><span data-i18n="factThree">Doimiy rivojlanish</span></div></div></div></div>
+      <div class="manifest-line reveal"><span>“</span><p data-i18n="manifest">Eng yaxshi o'rganish usuli — o'rgangan narsangni amalda sinab ko'rish.</p><span>”</span></div>
+    </section>
+
+    <section class="journey-section" id="journey" data-scene="journey">
+      <div class="wrap section">
+        <div class="section-top reveal"><span class="section-no">( 02 )</span><span class="section-label" data-i18n="journeyLabel">RIVOJLANISH YO'LI</span><span class="section-rule"></span></div>
+        <div class="journey-heading reveal"><h2 class="section-title" data-kinetic data-motion="spatial" data-i18n="journeyTitle">Qiziqishdan <em>yaratishga.</em></h2><p data-kinetic data-i18n="journeyIntro">Bu yo'l bir kunda qurilmadi. Har bir kichik tajriba keyingi, murakkabroq g'oyaga yo'l ochdi.</p></div>
+        <div class="journey-track">
+          <article class="journey-node reveal"><span class="journey-index">01</span><div class="journey-mark">&lt;/&gt;</div><small data-i18n="journeyStage1">BOSHLANG'ICH ASOSLAR</small><h3 data-kinetic data-i18n="journeyTitle1">Birinchi qadamlar</h3><p data-i18n="journeyDesc1">HTML va CSS orqali sahifa tuzilishi, dizayn va web qanday ishlashini o'rgana boshladim.</p></article>
+          <article class="journey-node reveal"><span class="journey-index">02</span><div class="journey-mark">JS<span>↗</span></div><small data-i18n="journeyStage2">INTERAKTIVLIK</small><h3 data-kinetic data-i18n="journeyTitle2">Fikrni ishlaydigan kodga aylantirish</h3><p data-i18n="journeyDesc2">JavaScript bilan tugmalar, mantiq, kichik o'yinlar va foydalanuvchi bilan ishlaydigan interfeyslar yaratishni mashq qildim.</p></article>
+          <article class="journey-node reveal"><span class="journey-index">03</span><div class="journey-mark">◈</div><small data-i18n="journeyStage3">RAQAMLI MAHSULOTLAR</small><h3 data-kinetic data-i18n="journeyTitle3">Katta loyihalar ustida ishlash</h3><p data-i18n="journeyDesc3">DAYFLOW va Shaxmat akademiyasi kabi loyihalarda bir nechta funksiyani yagona mahsulotga birlashtirishga intilyapman.</p></article>
+          <article class="journey-node reveal"><span class="journey-index">04</span><div class="journey-mark">3D</div><small data-i18n="journeyStage4">INTERAKTIV DUNYOLAR</small><h3 data-kinetic data-i18n="journeyTitle4">3D va o'yin yaratish</h3><p data-i18n="journeyDesc4">Three.js yordamida haydash o'yinlari va katta interaktiv muhitlar yaratish yo'nalishida tajriba orttiryapman.</p></article>
+        </div>
+        <div class="journey-foot reveal"><span>THE PROCESS IS THE PROGRESS</span><span class="journey-foot-line"></span><span>01 — 04</span></div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects" data-scene="projects"><div class="wrap section">
+      <div class="section-top reveal"><span class="section-no">( 03 )</span><span class="section-label" data-i18n="projectsLabel">TANLANGAN ISHLAR / PORTFOLIO</span><span class="section-rule"></span></div>
+      <div class="projects-heading reveal"><h2 class="section-title" data-kinetic data-motion="assembly" data-i18n="projectsTitle">G'oyadan <em>natijagacha.</em></h2><p data-kinetic data-i18n="projectsIntro">Quyida o'zim yaratgan va hozir rivojlantirayotgan loyihalarim. Har bir loyiha yangi ko'nikmalarni sinash uchun imkoniyat bo'ldi.</p></div>
+      <div class="project-toolbar"><span data-i18n="archive">LOYIHALAR ARXIVI</span><div class="filters"><button class="filter active" data-filter="all" data-i18n="filterAll">Barchasi</button><button class="filter" data-filter="complete" data-i18n="filterComplete">Tayyorlangan</button><button class="filter" data-filter="progress" data-i18n="filterProgress">Jarayonda</button></div></div>
+      <div class="project-grid">
+        <article class="project-card project-wide reveal" data-status="complete"><div class="project-art art-bomber"><div class="art-no">PROJECT_01</div><div class="pixel-game"><div class="pixel-title">BOMBER<br><b>ARENA</b></div><div class="pixel-board"><span>▦</span><span>◆</span><span>▦</span><span>▧</span><span>◆</span><span>▦</span><span>▧</span><span>●</span><span>▦</span><span>◆</span><span>▦</span><span>▧</span><span>▧</span><span>▦</span><span>◆</span><span>▦</span></div><div class="pixel-caption">2D BROWSER GAME / WEB TECHNOLOGIES</div></div><span class="art-category">GAME / 2D</span></div><div class="project-info"><div class="project-meta"><span class="state state-done" data-i18n="stateDone">● TAYYOR LOYIHA</span><span>01 / 09</span></div><h3>Bomber Arena</h3><p data-i18n="bomberDesc">Brauzerda o'ynaladigan 2D o'yin. Ushbu loyiha orqali o'yin qoidalari, darajalar, boshqaruv va foydalanuvchi harakatlari bilan ishlashni sinab ko'rdim.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-open" href="https://graceful-kleicha-9f441c.netlify.app" target="_blank" rel="noopener"><span data-i18n="openProject">LOYIHANI OCHISH</span><b>↗</b></a></div></article>
+        <article class="project-card reveal" data-status="complete"><div class="project-art art-code"><div class="art-no">PROJECT_02</div><div class="code-mock"><div class="mock-top">● ● ● <span>CODEVERSE / LEARN</span></div><div class="mock-content"><b>CODEVERSE</b><i></i><i></i><div class="mock-tiles"><span>HTML</span><span>CSS</span><span>JS</span></div><small>LEARN(); BUILD(); REPEAT();</small></div></div><span class="art-category">EDTECH / PLATFORM</span></div><div class="project-info"><div class="project-meta"><span class="state state-done" data-i18n="statePrototype">● ISHLAYDIGAN PROTOTIP</span><span>02 / 09</span></div><h3>CODEVERSE</h3><p data-i18n="codeverseDesc">Dasturlashni o'rganish platformasi: darslar, testlar, kod yozish maydoni va kichik amaliy mashqlar.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><span class="project-note" data-i18n="prototypeNote">O'quv platformasi prototipi</span></div></article>
+        <article class="project-card reveal" data-status="complete"><div class="project-art art-video"><div class="art-no">PROJECT_03</div><div class="video-mock"><div class="video-nav"><b>▶</b> MY VIDEO SPACE</div><div class="video-body"><i></i><div><span></span><span></span><span></span><span></span></div></div></div><span class="art-category">WEB / FIRST BUILD</span></div><div class="project-info"><div class="project-meta"><span class="state state-done" data-i18n="stateDone">● TAYYOR LOYIHA</span><span>03 / 09</span></div><h3 data-i18n="youtubeTitle">YouTube uslubidagi sayt</h3><p data-i18n="youtubeDesc">Birinchi web loyihalarimdan biri. HTML elementlari, video joylash, Flexbox va sahifa tuzilishini o'rganish uchun yaratilgan.</p><div class="tags"><span>HTML</span><span>CSS</span><span>Flexbox</span></div><span class="project-note" data-i18n="firstProject">Birinchi web loyiha</span></div></article>
+        <article class="project-card reveal" data-status="complete"><div class="project-art art-fitness"><div class="art-no">PROJECT_04</div><div class="fitness-mock"><small>CALISTHENICS HUB</small><b>TRAIN<br>WITH<br>PURPOSE.</b><div class="fitness-bars"><i></i><i></i><i></i><i></i><i></i></div><span>YOUR SESSION · YOUR PROGRESS</span></div><span class="art-category">APP / FITNESS</span></div><div class="project-info"><div class="project-meta"><span class="state state-done" data-i18n="statePrototype">● ISHLAYDIGAN PROTOTIP</span><span>04 / 09</span></div><h3>CALISTHENICS HUB</h3><p data-i18n="fitnessDesc">Mashg'ulotlarni boshqarish prototipi: mashqlar, dam olish taymeri, ovozli eslatmalar va mashg'ulot nazorati.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><span class="project-note" data-i18n="prototypeNote">Ilova prototipi</span></div></article>
+        <article class="project-card reveal" data-status="progress"><div class="project-art art-dayflow"><div class="art-no">PROJECT_05</div><div class="dayflow-mock"><div><b>DAYFLOW</b><small>YOUR DAY / YOUR PROGRESS</small></div><div class="day-stats"><i></i><i></i><i></i></div><strong>TODAY'S FOCUS</strong><div class="day-line"></div><div class="day-line short"></div></div><span class="art-category">PRODUCTIVITY / AI</span></div><div class="project-info"><div class="project-meta"><span class="state state-progress" data-i18n="stateProgress">◌ ISHLAB CHIQILMOQDA</span><span>05 / 09</span></div><h3>DAYFLOW</h3><p data-i18n="dayflowDesc">Kun tartibi va o'rganishni birlashtiruvchi shaxsiy platforma. Unda kundalik vazifalar, ta'lim yo'nalishlari va AI o'qituvchi konsepti bor.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>AI</span></div><span class="project-note" data-i18n="workInProgress">Loyiha ustida ish davom etmoqda</span></div></article>
+        <article class="project-card reveal" data-status="progress"><div class="project-art art-chess"><div class="art-no">PROJECT_06</div><div class="chess-mock"><span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♚</span><span>♝</span><span>♞</span><span>♜</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span></div><span class="art-category">EDUCATION / CHESS</span></div><div class="project-info"><div class="project-meta"><span class="state state-progress" data-i18n="stateProgress">◌ ISHLAB CHIQILMOQDA</span><span>06 / 09</span></div><h3 data-i18n="chessTitle">Shaxmat akademiyasi</h3><p data-i18n="chessDesc">O'zbek tilidagi shaxmat o'rgatuvchi sayt konsepti. Darslar, mashqlar va bosqichma-bosqich o'rganishga e'tibor qaratilgan.</p><div class="tags"><span>JavaScript</span><span>Web UI</span><span>Chess logic</span></div><span class="project-note" data-i18n="workInProgress">Loyiha ustida ish davom etmoqda</span></div></article>
+        <article class="project-card project-wide reveal" data-status="progress"><div class="project-art art-rally"><div class="art-no">PROJECT_07</div><div class="rally-scene"><div class="rally-word">RALLY<br><em>EVOLUTION</em></div><div class="road"></div><div class="rally-car"></div><span class="rally-coord">3D WORLD / DRIVING SYSTEM</span></div><span class="art-category">GAME / 3D</span></div><div class="project-info"><div class="project-meta"><span class="state state-progress" data-i18n="stateProgress">◌ ISHLAB CHIQILMOQDA</span><span>07 / 09</span></div><h3>RALLY EVOLUTION</h3><p data-i18n="rallyDesc">Three.js yordamida yaratilayotgan 3D haydash o'yini. Mashina boshqaruvi, yo'l muhiti, effektlar va optimallashtirish ustida izlanish olib borilmoqda.</p><div class="tags"><span>Three.js</span><span>JavaScript</span><span>3D</span></div><span class="project-note" data-i18n="workInProgress">Loyiha ustida ish davom etmoqda</span></div></article>
+        <article class="project-card reveal" data-status="progress"><div class="project-art art-greenline"><div class="art-no">PROJECT_08</div><div class="greenline-scene"><span class="greenline-kicker">OPEN WORLD / DRIVE</span><div class="greenline-title">GREEN<span>LINE</span></div><div class="greenline-road"></div><div class="greenline-car"></div><div class="greenline-hud">W A S D <i>·</i> 3D WORLD</div></div><span class="art-category">GAME / THREE.JS</span></div><div class="project-info"><div class="project-meta"><span class="state state-progress" data-i18n="stateProgress">◌ ISHLAB CHIQILMOQDA</span><span>08 / 09</span></div><h3>GREENLINE</h3><p data-i18n="greenlineDesc">Three.js asosidagi ochiq haydash muhiti. Hozircha asosiy e'tibor mashina boshqaruvi, katta yo'l-landshaft va pastroq quvvatli qurilmalarda ishlashiga qaratilgan.</p><div class="tags"><span>Three.js</span><span>Vite</span><span>3D</span><span>Optimization</span></div><span class="project-note" data-i18n="workInProgress">Loyiha ustida ish davom etmoqda</span></div></article>
+        <article class="project-card reveal" data-status="progress"><div class="project-art art-secondself"><div class="art-no">PROJECT_09</div><div class="secondself-scene"><div class="secondself-orbit one"></div><div class="secondself-orbit two"></div><div class="secondself-core">S<span>2</span></div><div class="secondself-label">SECOND SELF</div><small>MULTI-AGENT / AI SYSTEM</small></div><span class="art-category">AI / ARCHITECTURE</span></div><div class="project-info"><div class="project-meta"><span class="state state-progress" data-i18n="stateProgress">◌ ISHLAB CHIQILMOQDA</span><span>09 / 09</span></div><h3>SECOND SELF</h3><p data-i18n="secondSelfDesc">Shaxsiy rivojlanish va loyihalar uchun ko'p agentli AI tizimi konsepsiyasi. Agentlar vazifalarni bo'lishadi, muhim qarorlar esa tasdiqlash bilan bajariladi.</p><div class="tags"><span>AI Agents</span><span>Workflows</span><span>Memory</span><span>Automation</span></div><span class="project-note" data-i18n="conceptInProgress">Arxitektura va rejalashtirish bosqichi</span></div></article>
+      </div><p class="project-disclaimer" data-i18n="disclaimer">Izoh: “Jarayonda” deb belgilangan loyihalar hali ishlab chiqilmoqda. Saytda faqat mavjud ishlar va hozirgi holati ko'rsatilgan.</p>
+    </div></section>
+
+    <section class="section wrap" id="skills" data-scene="skills"><div class="section-top reveal"><span class="section-no">( 04 )</span><span class="section-label" data-i18n="skillsLabel">O'RGANAYOTGAN YO'NALISHLARIM</span><span class="section-rule"></span></div><div class="skills-layout"><h2 class="section-title reveal" data-kinetic data-motion="depth" data-i18n="skillsTitle">Asoslardan<br><em>katta g'oyalargacha.</em></h2><div class="skill-list reveal">
+          <div class="skill-universe" aria-label="Interactive skill constellation">
+            <div class="skill-universe-head"><span>SKILL CONSTELLATION / 08 NODES</span><small>SELECT A NODE</small></div>
+            <div class="skill-universe-map" id="skillUniverseMap">
+              <canvas id="skillUniverseCanvas" aria-hidden="true"></canvas>
+              <button class="skill-node" type="button" data-skill-target="0" style="--node-x:12%;--node-y:25%" aria-label="Select HTML skill"><span>01</span><b>HTML</b></button>
+              <button class="skill-node" type="button" data-skill-target="1" style="--node-x:34%;--node-y:12%" aria-label="Select CSS skill"><span>02</span><b>CSS</b></button>
+              <button class="skill-node" type="button" data-skill-target="2" style="--node-x:59%;--node-y:23%" aria-label="Select JavaScript skill"><span>03</span><b>JS</b></button>
+              <button class="skill-node" type="button" data-skill-target="3" style="--node-x:85%;--node-y:28%" aria-label="Select game development skill"><span>04</span><b>GAME</b></button>
+              <button class="skill-node" type="button" data-skill-target="4" style="--node-x:84%;--node-y:73%" aria-label="Select artificial intelligence skill"><span>05</span><b>AI</b></button>
+              <button class="skill-node" type="button" data-skill-target="5" style="--node-x:59%;--node-y:87%" aria-label="Select Three.js skill"><span>06</span><b>3D</b></button>
+              <button class="skill-node" type="button" data-skill-target="6" style="--node-x:34%;--node-y:76%" aria-label="Select APIs and Cloudflare skill"><span>07</span><b>API</b></button>
+              <button class="skill-node" type="button" data-skill-target="7" style="--node-x:12%;--node-y:62%" aria-label="Select PWA skill"><span>08</span><b>PWA</b></button>
+            </div>
+            <div class="skill-universe-foot"><span>POINT-LINKED KNOWLEDGE MAP</span><span>↗ 08 / 08</span></div>
+          </div><div class="skill-item"><span class="skill-id">M—01</span><div><h3>HTML</h3><p data-i18n="htmlDesc">Web sahifaning tuzilishi va mazmuni.</p></div><span class="skill-state">FOUNDATION</span></div><div class="skill-item"><span class="skill-id">M—02</span><div><h3>CSS</h3><p data-i18n="cssDesc">Dizayn, joylashuv, Flexbox va moslashuvchan sahifalar.</p></div><span class="skill-state">FOUNDATION</span></div><div class="skill-item"><span class="skill-id">M—03</span><div><h3>JavaScript</h3><p data-i18n="jsDesc">Saytga interaktivlik va mantiq qo'shish.</p></div><span class="skill-state">LEARNING</span></div><div class="skill-item"><span class="skill-id">M—04</span><div><h3>Game development</h3><p data-i18n="gameDesc">O'yin mexanikasi, 2D/3D muhit va boshqaruv.</p></div><span class="skill-state">EXPLORING</span></div><div class="skill-item"><span class="skill-id">M—05</span><div><h3>AI & technology</h3><p data-i18n="aiDesc">Sun'iy intellekt imkoniyatlari va foydali vositalar.</p></div><span class="skill-state">EXPLORING</span></div>
+        <div class="skill-item"><span class="skill-id">M—06</span><div><h3>Three.js & 3D</h3><p data-i18n="threeDesc">Brauzerda 3D sahnalar, obyektlar va interaktiv muhitlar yaratish.</p></div><span class="skill-state">PRACTICING</span></div>
+        <div class="skill-item"><span class="skill-id">M—07</span><div><h3>APIs & Cloudflare Workers</h3><p data-i18n="apiDesc">Tashqi xizmatlar bilan aloqa, serverless funksiyalar va AI integratsiyalari.</p></div><span class="skill-state">PRACTICING</span></div>
+        <div class="skill-item"><span class="skill-id">M—08</span><div><h3>PWA & product logic</h3><p data-i18n="pwaDesc">Local storage, ilova kabi ishlaydigan web tajriba va mahsulot funksiyalari.</p></div><span class="skill-state">EXPLORING</span></div></div></div></section>
+
+    <section class="modules-section" id="modules" data-scene="focus"><div class="wrap section">
+      <div class="section-top reveal"><span class="section-no">( 05 )</span><span class="section-label" data-i18n="modulesLabel">NIMA YARATISHNI O'RGANYAPMAN</span><span class="section-rule"></span></div>
+      <div class="modules-heading reveal"><h2 class="section-title" data-kinetic data-motion="spatial" data-i18n="modulesTitle">Uch yo'nalish.<br><em>Bitta katta maqsad.</em></h2><p data-i18n="modulesIntro">Har bir yo'nalish boshqasini to'ldiradi: web orqali mahsulot interfeysini, o'yin yaratish orqali interaktiv dunyolarni, AI orqali esa aqlli funksiyalarni o'rganaman.</p></div>
+      <div class="module-grid">
+        <article class="module-card reveal"><div class="module-top"><span>MODULE / 01</span><b>01</b></div><div class="module-symbol">&lt;/&gt;</div><h3 data-i18n="moduleWebTitle">Web development</h3><p data-i18n="moduleWebDesc">Saytlar va web ilovalar yaratish: interfeys, foydalanuvchi tajribasi, interaktivlik va loyiha arxitekturasi.</p><div class="module-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="module-bottom"><span data-i18n="moduleWebStatus">HOZIRGI ASOS</span><i></i></div></article>
+        <article class="module-card reveal"><div class="module-top"><span>MODULE / 02</span><b>02</b></div><div class="module-symbol">◈</div><h3 data-i18n="moduleGameTitle">Game development</h3><p data-i18n="moduleGameDesc">O'yin mexanikasi, boshqaruv, 2D/3D sahnalar va o'yinchiga qiziqarli tajriba yaratish.</p><div class="module-tags"><span>Three.js</span><span>3D</span><span>Game logic</span></div><div class="module-bottom"><span data-i18n="moduleGameStatus">ASOSIY QIZIQISH</span><i></i></div></article>
+        <article class="module-card reveal"><div class="module-top"><span>MODULE / 03</span><b>03</b></div><div class="module-symbol">✳</div><h3 data-i18n="moduleAiTitle">Artificial intelligence</h3><p data-i18n="moduleAiDesc">AI imkoniyatlarini tushunish va ularni ta'lim, kundalik ishlar hamda dasturiy mahsulotlarga qo'shish.</p><div class="module-tags"><span>AI tools</span><span>APIs</span><span>Automation</span></div><div class="module-bottom"><span data-i18n="moduleAiStatus">IZLANISH BOSQICHI</span><i></i></div></article>
+      </div>
+    </div></section>
+
+    <section class="education-section" id="education" data-scene="education">
+      <div class="wrap section">
+        <div class="section-top reveal"><span class="section-no">( 06 )</span><span class="section-label" data-i18n="educationLabel">TA'LIM VA TAYYORGARLIK</span><span class="section-rule"></span></div>
+        <div class="education-heading reveal"><h2 class="section-title" data-kinetic data-motion="depth" data-i18n="educationTitle">Bilim — keyingi <em>bosqichga ko'prik.</em></h2><p data-kinetic data-i18n="educationIntro">Maqsadim faqat kod yozishni o'rganish emas. Kuchli akademik asos, til va amaliy tajribani birga rivojlantirish.</p></div>
+        <div class="education-grid">
+          <article class="education-card education-primary reveal"><div class="education-card-top"><span>01 / CURRENT</span><span class="education-symbol">⌂</span></div><small data-i18n="educationCard1Label">HOZIRGI BOSQICH</small><h3 data-i18n="educationCard1Title">Maktab va asosiy fanlar</h3><p data-i18n="educationCard1Desc">Maktab ta'limi bilan birga matematika, fizika, ingliz tili va kompyuter fanlari bo'yicha bilimlarimni kuchaytirishga e'tibor qarataman.</p><div class="education-tags"><span>MATHEMATICS</span><span>PHYSICS</span><span>COMPUTER SCIENCE</span></div></article>
+          <article class="education-card reveal"><div class="education-card-top"><span>02 / LANGUAGES</span><span class="education-symbol">文</span></div><small data-i18n="educationCard2Label">TIL MAQSADLARI</small><h3 data-i18n="educationCard2Title">Dunyo bilan muloqot</h3><p data-i18n="educationCard2Desc">Ingliz tilini B2 darajaga olib chiqish, koreys tilini o'rganish va yapon tilini ham kelajakdagi rejalarga qo'shish.</p><div class="education-tags"><span>ENGLISH → B2</span><span>KOREAN</span><span>JAPANESE</span></div></article>
+          <article class="education-card reveal"><div class="education-card-top"><span>03 / UNIVERSITY</span><span class="education-symbol">◎</span></div><small data-i18n="educationCard3Label">KELAJAKDAGI TA'LIM</small><h3 data-i18n="educationCard3Title">Xalqaro Game Development</h3><p data-i18n="educationCard3Desc">Koreya yoki Yaponiyada grant asosida universitetda o'qish. Dongseo University va Game Development yo'nalishi — hozir o'rganayotgan variantlarimdan biri.</p><div class="education-tags"><span>SOUTH KOREA</span><span>JAPAN</span><span>GAME DEVELOPMENT</span></div></article>
+        </div>
+        <p class="education-note reveal" data-i18n="educationNote">Bu — hozirgi maqsad va tayyorgarlik rejasi; universitetga qabul yoki grant natijasi sifatida ko'rsatilmaydi.</p>
+      </div>
+    </section>
+
+    <section class="process-section" data-scene="process"><div class="wrap section" id="roadmap"><div class="section-top reveal"><span class="section-no">( 07 )</span><span class="section-label" data-i18n="processLabel">MENING ISH JARAYONIM</span><span class="section-rule"></span></div><h2 class="section-title reveal" data-kinetic data-motion="spatial" data-i18n="processTitle">Har bir loyiha —<br><em>yangi tajriba.</em></h2><div class="process-grid"><article class="process-step reveal"><span>01</span><div class="process-icon">⌕</div><h3 data-i18n="stepOneTitle">G'oya</h3><p data-i18n="stepOneDesc">Avval qanday muammo yoki ehtiyoj borligini tushunishga harakat qilaman.</p></article><article class="process-step reveal"><span>02</span><div class="process-icon">⌘</div><h3 data-i18n="stepTwoTitle">Reja va tuzilma</h3><p data-i18n="stepTwoDesc">Loyiha qanday ishlashi va qaysi qismlardan iborat bo'lishini belgilayman.</p></article><article class="process-step reveal"><span>03</span><div class="process-icon">&lt;/&gt;</div><h3 data-i18n="stepThreeTitle">Yaratish</h3><p data-i18n="stepThreeDesc">Kod yozaman, sinab ko'raman va muammolarni bosqichma-bosqich tuzataman.</p></article><article class="process-step reveal"><span>04</span><div class="process-icon">↗</div><h3 data-i18n="stepFourTitle">Yaxshilash</h3><p data-i18n="stepFourDesc">Fikr-mulohazalardan foydalanib, loyihani yanada qulay va sifatli qilaman.</p></article></div></div></section>
+
+
+    <section class="achievements-section" id="achievements" data-scene="achievements">
+      <div class="wrap section">
+        <div class="section-top reveal"><span class="section-no">( 08 )</span><span class="section-label" data-i18n="achievementsLabel">NATIJALAR VA ISBOTLAR</span><span class="section-rule"></span></div>
+        <div class="achievement-layout">
+          <div class="achievement-lead reveal"><h2 class="section-title" data-kinetic data-motion="assembly" data-i18n="achievementsTitle">Har bir natija — <em>keyingi qadam.</em></h2><p data-i18n="achievementsIntro">Men uchun yutuq faqat raqam emas. O'rgangan bilimni amalda qo'llash, muammoni hal qilish va oldingidan yaxshiroq natija yaratish.</p></div>
+          <div class="achievement-score reveal"><span class="score-orbit score-orbit-a"></span><span class="score-orbit score-orbit-b"></span><div class="score-number">100<span>/100</span></div><div class="score-label" data-i18n="scoreLabel">AMALIY ISH + TEST NATIJASI</div><small data-i18n="scoreNote">Maktabdagi yaqindagi natijalardan biri</small></div>
+        </div>
+        <div class="achievement-bottom reveal"><span data-i18n="achievementPrinciple">O'RGANISH → QURISH → SINASH → YAXSHILASH</span><span class="achievement-line"></span><span>CONTINUOUS PROGRESS</span></div>
+      </div>
+    </section>
+
+    <section class="future-section wrap" id="vision" data-scene="vision"><div class="future-panel reveal"><div><div class="section-top"><span class="section-no">( 09 )</span><span class="section-label" data-i18n="futureLabel">KEYINGI MAQSADLAR</span></div><h2 class="section-title" data-kinetic data-i18n="futureTitle">Bu hali <em>boshlanishi.</em></h2><p data-kinetic data-i18n="futureDesc">Oldinda ko'p narsalarni o'rganish va yaratish bor. Maqsadim — kuchli dasturchi bo'lish, AI bilan chuqurroq tanishish va o'zimning katta o'yin loyihalarimni ishlab chiqish.</p><div class="future-goals"><div><b>01</b><span data-i18n="goalOne">Dasturlash bilimlarini mustahkamlash</span></div><div><b>02</b><span data-i18n="goalTwo">AI texnologiyalarini chuqurroq o'rganish</span></div><div><b>03</b><span data-i18n="goalThree">Katta va qiziqarli o'yinlar yaratish</span></div></div></div><div class="future-visual"><div class="future-orbit orbit-a"></div><div class="future-orbit orbit-b"></div><div class="future-core">NEXT<br><b>LEVEL</b><span>↗</span></div><div class="future-star">✳</div></div></div></section>
+
+    <section class="closing wrap reveal" id="closing" data-scene="closing"><div class="closing-code">[ END OF PORTFOLIO / KEEP BUILDING ]</div><h2 data-kinetic data-i18n="closingTitle">Katta natijalar<br><em>kichik qadamlardan</em><br>boshlanadi.</h2><p data-i18n="closingDesc">Har bir yangi g'oya — o'rganish, sinash va yaratish uchun yana bir imkoniyat.</p><div class="closing-thanks">STAY CURIOUS <span>✳</span> DAVOM ETAMIZ</div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-name">Abubakr Zohitov</span><span class="brand-caption">PROGRAMMING · AI · GAME DEVELOPMENT</span></a><span data-i18n="footerText">Shaxsiy portfolio · O'rganish va loyihalar</span><a href="#home" class="to-top">TOP ↑</a></div></footer>
+  <div class="site-controls" aria-label="Sayt boshqaruvlari">
+    <div class="status-pill"><span class="live-dot"></span><span>ONLINE</span><i>·</i><span>ABUBAKR.DEV</span></div>
+    <button class="voice-toggle" id="voiceToggle" type="button" aria-pressed="false">OVOZ</button>
+    <button class="terminal-toggle" id="terminalToggle" type="button" aria-expanded="false">&gt;_ TERMINAL</button>
+  </div>
+  <div class="reading-progress" aria-live="off"><span>SCROLL</span><strong id="readingValue">000%</strong></div>
+  <aside class="terminal-panel" id="terminalPanel" aria-hidden="true">
+    <div class="terminal-panel-head"><span>ABUBAKR@PORTFOLIO: ~</span><button id="terminalClose" type="button" aria-label="Terminalni yopish">×</button></div>
+    <div class="terminal-panel-body">
+      <p><b>➜</b> whoami</p><span>Abubakr Zohitov — student & creator</span>
+      <p><b>➜</b> interests --list</p><span>Programming / Artificial Intelligence / Game Development</span>
+      <p><b>➜</b> current_focus</p><span>Programming / AI / Game Development</span>
+      <p><b>➜</b> status</p><span class="terminal-online">● Learning, testing and building</span>
+      <p class="terminal-prompt"><b>➜</b> <i></i></p>
+    </div>
+  </aside>
+
+  <script defer src="./webgl-engine.js"></script>
+  <script defer src="./script.js"></script>
+</body></html>
